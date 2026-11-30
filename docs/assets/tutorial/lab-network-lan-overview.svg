@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="1180" viewBox="0 0 1100 1180" role="img" aria-labelledby="title desc">
+  <title id="title">LAN 有線與無線分工</title>
+  <desc id="desc">印表機、工作站與 NAS 透過 Ethernet 連接交換器；UniFi AP 與兩台 Synology 提供機器人 Wi-Fi。UniFi 用於延伸實驗，第一台 Synology 留在實驗室，第二台可搬出做延伸。</desc>
+  <defs>
+    <style>
+      text{font-family:'Microsoft JhengHei','Noto Sans TC',sans-serif;fill:#203348}
+      .title{font-size:38px;font-weight:700}.heading{font-size:29px;font-weight:700}.label{font-size:23px;font-weight:700}.body{font-size:20px}
+      .wire{stroke:#405468;stroke-width:3;fill:none;stroke-linejoin:round}
+      .card{fill:#fff;stroke:#8798a8;stroke-width:2}
+      .icon{stroke:#405468;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+    </style>
+    <g id="printer" class="icon">
+      <path d="M-30-22V-45H30V-22" fill="#fff"/>
+      <rect x="-48" y="-22" width="96" height="50" rx="8" fill="#bdcedd"/>
+      <rect x="-30" y="8" width="60" height="42" fill="#fff"/>
+      <path d="M-18 22H18M-18 34H8" fill="none"/>
+      <circle cx="32" cy="-8" r="4" fill="#009688" stroke="none"/>
+    </g>
+    <g id="workstation" class="icon">
+      <rect x="-55" y="-40" width="92" height="62" rx="5" fill="#cfebf8"/>
+      <path d="M-9 22V38M-30 38H12" fill="none"/>
+      <rect x="47" y="-29" width="28" height="70" rx="4" fill="#bdcedd"/>
+      <path d="M54-14H68M54-4H68M-50 51H35" fill="none"/>
+    </g>
+    <g id="nas" class="icon">
+      <rect x="-39" y="-50" width="78" height="103" rx="7" fill="#bdcedd"/>
+      <rect x="-25" y="-33" width="50" height="15" rx="2" fill="#eaf1f7"/>
+      <rect x="-25" y="-6" width="50" height="15" rx="2" fill="#eaf1f7"/>
+      <path d="M-23 27H12M-23 37H12" fill="none"/>
+      <circle cx="25" cy="34" r="4" fill="#009688" stroke="none"/>
+    </g>
+    <g id="access-point" class="icon">
+      <ellipse cy="4" rx="48" ry="17" fill="#bdcedd"/>
+      <ellipse cy="-4" rx="48" ry="17" fill="#e7f6ff"/>
+      <ellipse cy="-4" rx="29" ry="9" fill="#2aa9dc" stroke="none"/>
+    </g>
+    <g id="router" class="icon">
+      <path d="M-38-5V-36M38-5V-36" fill="none"/>
+      <rect x="-50" y="-5" width="100" height="36" rx="7" fill="#bdcedd"/>
+      <path d="M-34 7H-3" fill="none"/>
+      <g fill="#009688" stroke="none"><circle cx="18" cy="16" r="3"/><circle cx="29" cy="16" r="3"/><circle cx="40" cy="16" r="3"/></g>
+    </g>
+    <g id="wifi" stroke="#078acb" stroke-width="6" fill="none" stroke-linecap="round">
+      <path d="M-36 0Q0-34 36 0M-25 13Q0-11 25 13M-12 26Q0 14 12 26"/>
+      <circle cy="39" r="4" fill="#078acb" stroke="none"/>
+    </g>
+    <g id="robot" stroke="currentColor" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="-45" y="-22" width="90" height="62" rx="12"/>
+      <path d="M0-22V-37M-45-4H-57V22M45-4H57V22M-25 40V51M25 40V51M-13 25H13"/>
+      <circle cy="-43" r="6"/><circle cx="-20" cy="3" r="6"/><circle cx="20" cy="3" r="6"/>
+    </g>
+  </defs>
+  <rect x="10" y="10" width="1080" height="1160" rx="14" fill="#e4eefb" stroke="#8aa9ce" stroke-width="2"/>
+  <rect x="35" y="90" width="1030" height="330" rx="12" fill="#fff4ce" stroke="#d4b457" stroke-width="2"/>
+  <rect x="35" y="595" width="1030" height="545" rx="12" fill="#ffead4" stroke="#d6a15b" stroke-width="2"/>
+  <text x="550" y="64" text-anchor="middle" class="title">LAN</text>
+  <text x="550" y="139" text-anchor="middle" class="heading">Ethernet｜固定設備使用有線</text>
+  <g id="cables" class="wire">
+    <path id="printer-switch" data-from="printer" data-to="switch" d="M205 350V425H470V455"/>
+    <path id="workstation-switch" data-from="workstation" data-to="switch" d="M550 350V455"/>
+    <path id="nas-switch" data-from="nas" data-to="switch" d="M895 350V425H630V455"/>
+    <path id="switch-unifi" data-from="switch" data-to="unifi" d="M470 545V575H205V660"/>
+    <path id="switch-synology1" data-from="switch" data-to="synology1" d="M550 545V660"/>
+    <path id="switch-synology2" data-from="switch" data-to="synology2" d="M630 545V575H895V660"/>
+  </g>
+  <g class="card">
+    <rect x="90" y="170" width="230" height="180" rx="12"/>
+    <rect x="435" y="170" width="230" height="180" rx="12"/>
+    <rect x="780" y="170" width="230" height="180" rx="12"/>
+    <rect x="90" y="660" width="230" height="125" rx="12"/>
+    <rect x="435" y="660" width="230" height="125" rx="12"/>
+    <rect x="780" y="660" width="230" height="125" rx="12"/>
+  </g>
+  <use href="#printer" x="205" y="241"/>
+  <use href="#workstation" x="540" y="241"/>
+  <use href="#nas" x="895" y="241"/>
+  <text x="205" y="324" text-anchor="middle" class="label">印表機</text>
+  <text x="550" y="324" text-anchor="middle" class="label">工作站／控制電腦</text>
+  <text x="895" y="324" text-anchor="middle" class="label">NAS</text>
+  <text x="340" y="407" text-anchor="middle" class="body">有線</text>
+  <text x="580" y="390" class="body">有線</text>
+  <text x="760" y="407" text-anchor="middle" class="body">有線</text>
+  <rect x="430" y="455" width="240" height="90" rx="12" fill="#d0e0f2" stroke="#60778b" stroke-width="2"/>
+  <text x="550" y="493" text-anchor="middle" class="label">Switch</text>
+  <g fill="#54778b">
+    <rect x="473" y="512" width="14" height="10"/><rect x="496" y="512" width="14" height="10"/><rect x="519" y="512" width="14" height="10"/>
+    <rect x="542" y="512" width="14" height="10"/><rect x="565" y="512" width="14" height="10"/><rect x="588" y="512" width="14" height="10"/><rect x="611" y="512" width="14" height="10"/>
+  </g>
+  <use href="#access-point" x="205" y="701"/>
+  <use href="#router" x="550" y="705"/>
+  <use href="#router" x="895" y="705"/>
+  <text x="205" y="757" text-anchor="middle" class="label">UniFi AP</text>
+  <text x="550" y="757" text-anchor="middle" class="label">Synology 1</text>
+  <text x="895" y="757" text-anchor="middle" class="label">Synology 2</text>
+  <text x="205" y="819" text-anchor="middle" class="body">延伸實驗為主 · PoE+</text>
+  <text x="550" y="819" text-anchor="middle" class="body">路由／DHCP · 留室內</text>
+  <text x="895" y="819" text-anchor="middle" class="body">AP／橋接 · 可搬出</text>
+  <use href="#wifi" x="205" y="853"/>
+  <use href="#wifi" x="550" y="853"/>
+  <use href="#wifi" x="895" y="853"/>
+  <use href="#robot" x="205" y="964" style="color:#008f92"/>
+  <use href="#robot" x="550" y="964" style="color:#cc5572"/>
+  <use href="#robot" x="895" y="964" style="color:#3f78b7"/>
+  <text x="205" y="1047" text-anchor="middle" class="body">移動機器人</text>
+  <text x="550" y="1047" text-anchor="middle" class="body">室內機器人</text>
+  <text x="895" y="1047" text-anchor="middle" class="body">區域內機器人</text>
+  <text x="550" y="1104" text-anchor="middle" class="heading">Wi-Fi｜無線資源留給機器人</text>
+</svg>

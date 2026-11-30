@@ -1,7 +1,7 @@
 # Tutorials
 
 > 完成 [O-Week](../oweek/) 後，請依序閱讀以下教學。  
-> 內容涵蓋實驗室開發慣例、專案結構、機器人連線與 ROS 2 跨機通訊設定。
+> 內容涵蓋實驗室開發慣例、專案結構、機器人連線、ROS 2 跨機通訊與實驗室網路架構。
 
 !!! abstract "學習路徑"
 
@@ -15,9 +15,11 @@
 | 4 | [ETH over SSH](4.eth-over-ssh/) | 乙太網路直連與靜態 IP 設定 |
 | 5 | [Zenoh Middleware](5.zenoh-middleware/) | 以 rmw_zenoh 進行跨機 ROS 2 通訊 |
 | 6 | [UniFi on NAS](6.unifi-on-nas/) | 在 Synology NAS 以 Container Manager 部署 UniFi Controller |
+| 7 | [實驗室網路架構與須知](7.lab-network.md) | WAN／LAN、設備拓樸、網路使用原則與走廊延伸 |
 
 !!! tip "與 O-Week 的關係"
 
     - **§1–§3** 延伸 O-Week Git / Docker 內容，適用於開始 contribute 或建立新專案時。
     - **§4–§5** 面向機器人實驗場景，建議在需要連線至實機或跨機 ROS 2 時再閱讀。
     - **§6** 面向實驗室網路管理，在 Synology NAS 上托管 UniFi Controller 時閱讀。
+    - **§7** 適用於接入實驗室網路、排查連線問題或規畫走廊實驗網路時；管理 AP 前也建議先閱讀。

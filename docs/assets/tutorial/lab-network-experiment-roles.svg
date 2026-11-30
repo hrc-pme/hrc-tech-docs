@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="990" viewBox="0 0 1100 990" role="img" aria-labelledby="title desc">
+  <title id="title">實驗室有線與無線網路分工</title>
+  <desc id="desc">固定設備以 Ethernet 接入交換器，無線資源留給機器人。第一台 Synology RT6600ax 留在實驗室，第二台可供外出實驗，皆以不切換 AP 的情境為主；五台 UniFi U7 Pro Max 沿路布點供跨 AP 移動實驗。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#355475"/></marker>
+    <style>text{font-family:'Microsoft JhengHei','Noto Sans TC',sans-serif;fill:#18334d}.heading{font-size:26px;font-weight:700}.label{font-size:21px;font-weight:700}.body{font-size:18px}.small{font-size:16px}.wire{stroke:#355475;stroke-width:3;fill:none}.wifi{stroke:#087f8c;stroke-width:3;fill:none;stroke-dasharray:8 6}</style>
+  </defs>
+  <rect width="1100" height="990" rx="18" fill="#e9f2fb"/>
+  <text x="550" y="48" text-anchor="middle" class="heading">LAN：固定設備走有線，無線資源留給機器人</text>
+  <rect x="35" y="75" width="1030" height="245" rx="14" fill="#fff5d6" stroke="#d6b751" stroke-width="2"/>
+  <text x="65" y="115" class="heading">Ethernet｜日常與固定設備</text>
+  <g fill="#fff" stroke="#cbb873" stroke-width="2">
+    <rect x="90" y="150" width="230" height="105" rx="10"/><rect x="435" y="150" width="230" height="105" rx="10"/><rect x="780" y="150" width="230" height="105" rx="10"/>
+  </g>
+  <text x="205" y="193" text-anchor="middle" class="label">印表機</text><text x="205" y="225" text-anchor="middle" class="body">有線連接</text>
+  <text x="550" y="193" text-anchor="middle" class="label">工作站／控制電腦</text><text x="550" y="225" text-anchor="middle" class="body">有線連接</text>
+  <text x="895" y="193" text-anchor="middle" class="label">NAS</text><text x="895" y="225" text-anchor="middle" class="body">儲存與 Controller</text>
+  <path d="M205 255V345H470V370M550 255V370M895 255V345H630V370" class="wire"/>
+  <rect x="420" y="370" width="260" height="65" rx="10" fill="#d3e2f4" stroke="#355475" stroke-width="2"/>
+  <text x="550" y="410" text-anchor="middle" class="label">Switch｜有線骨幹</text>
+  <path d="M470 435V470H290V545M630 435V470H810V545" class="wire" marker-end="url(#arrow)"/>
+  <rect x="35" y="495" width="1030" height="440" rx="14" fill="#ffecd9" stroke="#d79c50" stroke-width="2"/>
+  <text x="65" y="532" class="heading">Wi-Fi｜機器人實驗，兩套設備都保留</text>
+  <rect x="65" y="555" width="465" height="345" rx="12" fill="#fff" stroke="#d9b58e"/>
+  <rect x="570" y="555" width="465" height="345" rx="12" fill="#fff" stroke="#d9b58e"/>
+  <text x="297" y="595" text-anchor="middle" class="label">Synology RT6600ax × 2</text>
+  <text x="802" y="595" text-anchor="middle" class="label">UniFi U7 Pro Max × 5</text>
+  <text x="297" y="628" text-anchor="middle" class="body">外出／各自空間，不切換 AP</text>
+  <text x="802" y="628" text-anchor="middle" class="body">大範圍移動，沿路切換 AP</text>
+  <g fill="#d8eff0" stroke="#087f8c" stroke-width="2">
+    <rect x="110" y="660" width="150" height="48" rx="8"/><rect x="335" y="660" width="150" height="48" rx="8"/>
+    <rect x="600" y="660" width="115" height="48" rx="8"/><rect x="745" y="660" width="115" height="48" rx="8"/><rect x="890" y="660" width="115" height="48" rx="8"/>
+  </g>
+  <text x="185" y="691" text-anchor="middle" class="body">第一台：留室內</text><text x="410" y="691" text-anchor="middle" class="body">第二台：可外出</text>
+  <text x="657" y="691" text-anchor="middle" class="body">AP A</text><text x="802" y="691" text-anchor="middle" class="body">AP B</text><text x="947" y="691" text-anchor="middle" class="body">AP C…</text>
+  <path d="M185 708V760M410 708V760M657 708L700 760M802 708V760M947 708L905 760" class="wifi"/>
+  <text x="185" y="791" text-anchor="middle" class="label">機器人群 A</text><text x="410" y="791" text-anchor="middle" class="label">機器人群 B</text>
+  <text x="802" y="791" text-anchor="middle" class="label">機器人沿實驗路線移動 →</text>
+  <text x="297" y="845" text-anchor="middle" class="body">第一台留守；外出最多攜出第二台</text>
+  <text x="802" y="834" text-anchor="middle" class="body">優先有線回程；各台須 PoE+</text>
+  <text x="802" y="864" text-anchor="middle" class="body">節點位置與漫遊須現場驗證</text>
+  <text x="550" y="969" text-anchor="middle" class="small">依提供附圖重繪的用途示意；省略 WAN、供電接線與實際埠位，AP 圖示不代表完整數量。</text>
+</svg>
