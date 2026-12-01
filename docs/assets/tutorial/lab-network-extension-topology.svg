@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1050" viewBox="0 0 1440 1050" role="img" aria-labelledby="title desc">
+  <title id="title">實驗室與走廊網路延伸拓樸</title>
+  <desc id="desc">依新版附圖重繪。右側實驗室的 Synology 1 連接 WAN 與 LAN 交換器；LAN 接 NAS、有線工作站、Synology 2 和 UniFi AP，並向左側走廊延伸，經兩台交換器連接沿路 UniFi AP。第二台 Synology 也可搬至延伸區域。</desc>
+  <defs>
+    <style>
+      text{font-family:'Microsoft JhengHei','Noto Sans TC',sans-serif;fill:#203348}
+      .title{font-size:32px;font-weight:700}.heading{font-size:24px;font-weight:700}.label{font-size:21px;font-weight:700}.body{font-size:18px}.small{font-size:16px}
+      .wire{stroke:#405468;stroke-width:3;fill:none;stroke-linejoin:round}.wifi{stroke:#087fbc;stroke-width:4;fill:none;stroke-linecap:round}
+      .device{fill:#fff;stroke:#60778b;stroke-width:2}.switch{fill:#dfebf7;stroke:#60778b;stroke-width:2}
+    </style>
+    <g id="radio"><path d="M-24 0Q0-24 24 0M-16 8Q0-8 16 8M-8 16Q0 8 8 16" class="wifi"/><circle cy="24" r="3.5" fill="#087fbc"/></g>
+    <g id="ports" fill="#54778b"><rect width="9" height="7"/><rect x="15" width="9" height="7"/><rect x="30" width="9" height="7"/><rect x="45" width="9" height="7"/><rect x="60" width="9" height="7"/><rect x="75" width="9" height="7"/></g>
+  </defs>
+  <rect width="1440" height="1050" rx="16" fill="#f4f6f8"/>
+  <rect x="20" y="20" width="280" height="950" rx="12" fill="#e1efdc" stroke="#8aad7c" stroke-width="2"/>
+  <rect x="320" y="20" width="1100" height="950" rx="12" fill="#f5f6f8" stroke="#b6bec5" stroke-width="2"/>
+  <rect x="340" y="225" width="1060" height="720" rx="12" fill="#fff4ce" stroke="#d4b457" stroke-width="2"/>
+  <rect x="1220" y="45" width="160" height="155" rx="10" fill="#f9d8d5" stroke="#c47c75" stroke-width="2"/>
+  <text x="820" y="80" text-anchor="middle" class="title">LAB｜實驗室</text>
+  <text x="160" y="65" text-anchor="middle" class="heading">走廊／延伸區域</text>
+  <text x="160" y="94" text-anchor="middle" class="body">UniFi AP 沿路布點</text>
+  <text x="1300" y="79" text-anchor="middle" class="heading">WAN</text>
+  <text x="870" y="920" text-anchor="middle" class="title">LAN</text>
+  <!-- One cable per path. Separate switch ports keep branches off device edges. -->
+  <g id="cables" class="wire">
+    <path id="wan-router1" data-from="wan" data-to="router1" d="M1300 156V270"/>
+    <path id="router1-switch1" data-from="router1" data-to="switch1" d="M1220 308H1120"/>
+    <path id="switch1-switch2" data-from="switch1" data-to="switch2" d="M960 308H880"/>
+    <path id="switch2-switch3" data-from="switch2" data-to="switch3" d="M720 308H640V700"/>
+    <path id="switch1-nas" data-from="switch1" data-to="nas" d="M1080 348V420H1220"/>
+    <path id="switch2-workstations-a" data-from="switch2" data-to="workstations-a" d="M800 348V480"/>
+    <path id="switch1-workstations-b" data-from="switch1" data-to="workstations-b" d="M1000 348V545H1040V570"/>
+    <path id="switch3-router2" data-from="switch3" data-to="router2" d="M560 700V620H520V570"/>
+    <path id="router2-printer" data-from="router2" data-to="printer" d="M520 500V420"/>
+    <path id="switch3-lab-ap" data-from="switch3" data-to="lab-ap" d="M560 780V805H520V830"/>
+    <path id="switch3-corridor-switch1" data-from="switch3" data-to="corridor-switch1" d="M520 740H320V470H240"/>
+    <path id="corridor-switch1-switch2" data-from="corridor-switch1" data-to="corridor-switch2" d="M220 510V700"/>
+    <path id="corridor-switch1-ap1" data-from="corridor-switch1" data-to="corridor-ap1" d="M160 430V230"/>
+    <path id="corridor-switch1-ap2" data-from="corridor-switch1" data-to="corridor-ap2" d="M120 510V560"/>
+    <path id="corridor-switch2-ap3" data-from="corridor-switch2" data-to="corridor-ap3" d="M160 775V790H120V805"/>
+  </g>
+  <text x="1148" y="292" class="small">2.5GbE</text>
+  <text x="898" y="292" class="small">2.5GbE</text>
+  <text x="625" y="292" class="small">2.5GbE</text>
+  <text x="350" y="725" class="small">LAN 有線延伸</text>
+  <rect x="1235" y="103" width="130" height="53" rx="8" class="switch"/>
+  <text x="1300" y="128" text-anchor="middle" class="body">上游交換器</text><use href="#ports" x="1258" y="138"/>
+  <rect x="1220" y="270" width="160" height="78" rx="10" class="device"/>
+  <text x="1300" y="300" text-anchor="middle" class="label">Synology 1</text>
+  <text x="1300" y="329" text-anchor="middle" class="body">路由／DHCP</text>
+  <use href="#radio" x="1180" y="242"/>
+  <rect x="960" y="270" width="160" height="78" rx="10" class="switch"/>
+  <text x="1040" y="302" text-anchor="middle" class="label">Switch</text><use href="#ports" x="997" y="322"/>
+  <rect x="720" y="270" width="160" height="78" rx="10" class="switch"/>
+  <text x="800" y="302" text-anchor="middle" class="label">Switch</text><use href="#ports" x="757" y="322"/>
+  <rect x="1220" y="385" width="160" height="70" rx="10" class="device"/>
+  <text x="1300" y="415" text-anchor="middle" class="label">NAS</text><text x="1300" y="441" text-anchor="middle" class="small">儲存／Controller</text>
+  <rect x="440" y="350" width="160" height="70" rx="10" class="device"/>
+  <text x="520" y="392" text-anchor="middle" class="label">印表機</text>
+  <rect x="440" y="500" width="160" height="70" rx="10" class="device"/>
+  <text x="520" y="530" text-anchor="middle" class="label">Synology 2</text><text x="520" y="555" text-anchor="middle" class="small">AP／橋接模式</text>
+  <use href="#radio" x="400" y="515"/>
+  <rect x="520" y="700" width="160" height="80" rx="10" class="switch"/>
+  <text x="600" y="734" text-anchor="middle" class="label">Switch</text><use href="#ports" x="557" y="753"/>
+  <rect x="440" y="830" width="160" height="65" rx="10" class="device"/>
+  <text x="520" y="858" text-anchor="middle" class="label">UniFi AP</text><text x="520" y="882" text-anchor="middle" class="small">PoE+</text>
+  <use href="#radio" x="405" y="840"/>
+  <rect x="735" y="480" width="150" height="335" rx="12" fill="#fffaf0" stroke="#d9c789"/>
+  <rect x="995" y="570" width="150" height="245" rx="12" fill="#fffaf0" stroke="#d9c789"/>
+  <text x="810" y="522" text-anchor="middle" class="label">工作站區 A</text>
+  <text x="1070" y="612" text-anchor="middle" class="label">工作站區 B</text>
+  <path d="M800 550V770M1040 640V770M800 580H845M800 650H845M800 720H845M1040 670H1100M1040 740H1100" class="wire"/>
+  <text x="810" y="798" text-anchor="middle" class="small">Ethernet 有線</text><text x="1070" y="798" text-anchor="middle" class="small">Ethernet 有線</text>
+  <rect x="80" y="430" width="160" height="80" rx="10" class="switch"/>
+  <text x="160" y="465" text-anchor="middle" class="label">Switch</text><use href="#ports" x="117" y="485"/>
+  <rect x="80" y="700" width="160" height="75" rx="10" class="switch"/>
+  <text x="160" y="730" text-anchor="middle" class="label">Switch</text><use href="#ports" x="117" y="750"/>
+  <rect x="80" y="165" width="160" height="65" rx="10" class="device"/>
+  <text x="160" y="193" text-anchor="middle" class="label">UniFi AP</text><text x="160" y="218" text-anchor="middle" class="small">PoE+</text><use href="#radio" x="160" y="122"/>
+  <rect x="40" y="560" width="160" height="65" rx="10" class="device"/>
+  <text x="120" y="588" text-anchor="middle" class="label">UniFi AP</text><text x="120" y="613" text-anchor="middle" class="small">PoE+</text><use href="#radio" x="120" y="642"/>
+  <rect x="40" y="805" width="160" height="65" rx="10" class="device"/>
+  <text x="120" y="833" text-anchor="middle" class="label">UniFi AP</text><text x="120" y="858" text-anchor="middle" class="small">PoE+</text><use href="#radio" x="120" y="889"/>
+  <text x="720" y="1002" text-anchor="middle" class="body">延伸實驗以 UniFi AP 為主；第二台 Synology 可作替代，第一台保留在實驗室。</text>
+  <text x="720" y="1030" text-anchor="middle" class="small">依提供的新拓樸重繪；設備數量、埠位及供電線路為示意，實際部署以現場為準。</text>
+</svg>

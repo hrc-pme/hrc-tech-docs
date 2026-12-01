@@ -87,6 +87,7 @@ nav:
     - 4.ETH over SSH: tutorials/4.eth-over-ssh.md
     - 5.Zenoh Middleware: tutorials/5.zenoh-middleware.md
     - 6.UniFi on NAS: tutorials/6.unifi-on-nas.md
+    - 7.Lab Network: tutorials/7.lab-network.md
 
   - Robots:
     - robot/index.md
