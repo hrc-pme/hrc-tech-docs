@@ -1,0 +1,2717 @@
+
+<!doctype html>
+<html lang="zh-TW" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://hrc-pme.github.io/hrc-tech-docs/tutorials/7.lab-network/">
+      
+      
+        <link rel="prev" href="../6.unifi-on-nas/">
+      
+      
+        <link rel="next" href="../../robot/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>7.Lab Network - HRC Tech Docs</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Huninn:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Huninn";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="amber">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#7-lab-network" class="md-skip">
+          跳轉到
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="頁首">
+    <a href="../.." title="HRC Tech Docs" class="md-header__button md-logo" aria-label="HRC Tech Docs" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            HRC Tech Docs
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              7.Lab Network
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="amber"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 2c-1.82 0-3.53.5-5 1.35C8 5.08 10 8.3 10 12s-2 6.92-5 8.65C6.47 21.5 8.18 22 10 22a10 10 0 0 0 10-10A10 10 0 0 0 10 2"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="amber"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/hrc-pme/hrc-tech-docs.git" title="前往倉庫" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M5.45 5.154A4.25 4.25 0 0 0 9.25 7.5h1.378a2.251 2.251 0 1 1 0 1.5H9.25A5.73 5.73 0 0 1 5 7.123v3.505a2.25 2.25 0 1 1-1.5 0V5.372a2.25 2.25 0 1 1 1.95-.218M4.25 13.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5m8.5-4.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5M5 3.25a.75.75 0 1 0 0 .005z"/></svg>
+  </div>
+  <div class="md-source__repository">
+    hrc-pme/hrc-tech-docs
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="標籤" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../lab-rules/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lab Rules
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../oweek/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  O-Week
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Tutorials
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../robot/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Robots
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../contribution/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Contribution Guide
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="導覽列" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="HRC Tech Docs" class="md-nav__button md-logo" aria-label="HRC Tech Docs" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    HRC Tech Docs
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/hrc-pme/hrc-tech-docs.git" title="前往倉庫" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M5.45 5.154A4.25 4.25 0 0 0 9.25 7.5h1.378a2.251 2.251 0 1 1 0 1.5H9.25A5.73 5.73 0 0 1 5 7.123v3.505a2.25 2.25 0 1 1-1.5 0V5.372a2.25 2.25 0 1 1 1.95-.218M4.25 13.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5m8.5-4.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5M5 3.25a.75.75 0 1 0 0 .005z"/></svg>
+  </div>
+  <div class="md-source__repository">
+    hrc-pme/hrc-tech-docs
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lab-rules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab Rules
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../oweek/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    O-Week
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tutorials
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../1.commit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.Commit
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2.gitignore/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.Gitignore
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../3.repo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.Project-based Repo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../4.eth-over-ssh/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4.ETH over SSH
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../5.zenoh-middleware/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5.Zenoh Middleware
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../6.unifi-on-nas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6.UniFi on NAS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7.Lab Network
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7.Lab Network
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目錄">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目錄
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-wan-lan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. WAN 與 LAN 是什麼？
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. WAN 與 LAN 是什麼？">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1-1. 連線時會遇到的設定
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1-2-lan-ip" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1-2. LAN IP：設備在內部網路的位址
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1-2. LAN IP：設備在內部網路的位址">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ipv4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        常見的私有 IPv4 位址
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        如何判斷是不是同一子網？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        實驗室設備的位址範例
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 實驗室設備與拓樸
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. 實驗室設備與拓樸">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        設計目的：把無線資源留給機器人
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        為什麼保留兩套無線設備？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-1-synology-rt6600ax-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2-1. Synology RT6600ax 路由器（共 2 台）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2-1. Synology RT6600ax 路由器（共 2 台）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        硬體與連接特性
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        實驗用途與部署方式
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-2-unifi-u7-pro-max-ap-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2-2. UniFi U7 Pro Max AP（共 5 台）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2-2. UniFi U7 Pro Max AP（共 5 台）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#poe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PoE+ 如何供電？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        五台 AP 如何部署與管理？
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-3-switch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2-3. 交換器（Switch）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-4-nas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2-4. NAS、印表機與終端設備
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2-5. 如何閱讀概念圖的資料路徑？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-6-lan-ip" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2-6. LAN 的路由與 IP，由誰管理？
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2-6. LAN 的路由與 IP，由誰管理？">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#wi-fi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        機器人連上 Wi-Fi 後的流程
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-7-controller-unifi-ap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2-7. Controller 離線，UniFi AP 還能運作嗎？
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 接入與使用須知
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. 如何把網路延伸出去做實驗？
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. 如何把網路延伸出去做實驗？">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#4-1-lan-unifi-ap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4-1. 主要方案：LAN 拉線加 UniFi AP
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-2-synology" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4-2. 替代方案：搬出第二台 Synology 做延伸
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-3-unifi-mesh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4-3. UniFi 無法拉線時：評估無線 Mesh
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4-4. 延伸完成的驗收項目
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. 連不上時，從哪裡查？
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. 管理者待補資訊
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. 參考資料
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../robot/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Robots
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contribution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contribution Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目錄">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目錄
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-wan-lan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. WAN 與 LAN 是什麼？
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. WAN 與 LAN 是什麼？">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1-1. 連線時會遇到的設定
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1-2-lan-ip" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1-2. LAN IP：設備在內部網路的位址
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1-2. LAN IP：設備在內部網路的位址">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ipv4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        常見的私有 IPv4 位址
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        如何判斷是不是同一子網？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        實驗室設備的位址範例
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 實驗室設備與拓樸
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. 實驗室設備與拓樸">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        設計目的：把無線資源留給機器人
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        為什麼保留兩套無線設備？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-1-synology-rt6600ax-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2-1. Synology RT6600ax 路由器（共 2 台）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2-1. Synology RT6600ax 路由器（共 2 台）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        硬體與連接特性
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        實驗用途與部署方式
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-2-unifi-u7-pro-max-ap-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2-2. UniFi U7 Pro Max AP（共 5 台）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2-2. UniFi U7 Pro Max AP（共 5 台）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#poe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PoE+ 如何供電？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        五台 AP 如何部署與管理？
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-3-switch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2-3. 交換器（Switch）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-4-nas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2-4. NAS、印表機與終端設備
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2-5. 如何閱讀概念圖的資料路徑？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-6-lan-ip" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2-6. LAN 的路由與 IP，由誰管理？
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2-6. LAN 的路由與 IP，由誰管理？">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#wi-fi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        機器人連上 Wi-Fi 後的流程
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-7-controller-unifi-ap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2-7. Controller 離線，UniFi AP 還能運作嗎？
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 接入與使用須知
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. 如何把網路延伸出去做實驗？
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. 如何把網路延伸出去做實驗？">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#4-1-lan-unifi-ap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4-1. 主要方案：LAN 拉線加 UniFi AP
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-2-synology" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4-2. 替代方案：搬出第二台 Synology 做延伸
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-3-unifi-mesh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4-3. UniFi 無法拉線時：評估無線 Mesh
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4-4. 延伸完成的驗收項目
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. 連不上時，從哪裡查？
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. 管理者待補資訊
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. 參考資料
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/hrc-pme/hrc-tech-docs.git/edit/master/docs/tutorials/7.lab-network.md" title="編輯此頁" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+    
+      
+    
+    <a href="https://github.com/hrc-pme/hrc-tech-docs.git/raw/master/docs/tutorials/7.lab-network.md" title="查看此頁原始碼" class="md-content__button md-icon">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 18c.56 0 1 .44 1 1s-.44 1-1 1-1-.44-1-1 .44-1 1-1m0-3c-2.73 0-5.06 1.66-6 4 .94 2.34 3.27 4 6 4s5.06-1.66 6-4c-.94-2.34-3.27-4-6-4m0 6.5a2.5 2.5 0 0 1-2.5-2.5 2.5 2.5 0 0 1 2.5-2.5 2.5 2.5 0 0 1 2.5 2.5 2.5 2.5 0 0 1-2.5 2.5M9.27 20H6V4h7v5h5v4.07c.7.08 1.36.25 2 .49V8l-6-6H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h4.5a8.2 8.2 0 0 1-1.23-2"/></svg>
+    </a>
+  
+
+
+<h1 id="7-lab-network">7. Lab Network<a class="headerlink" href="#7-lab-network" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p>以下是實驗室網路架構與須知。先認識 WAN 與 LAN，再了解實驗室設備如何連接，以及如何將網路延伸到走廊供機器人實驗使用。</p>
+</blockquote>
+<div class="admonition info">
+<p class="admonition-title">本文的規畫範圍</p>
+<table>
+<thead>
+<tr>
+<th>設備</th>
+<th style="text-align: center;">數量</th>
+<th>實驗分工</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Synology RT6600ax</strong></td>
+<td style="text-align: center;">2 台</td>
+<td>第一台留在實驗室；第二台可搬至實驗區域作為延伸設備或獨立場地網路</td>
+</tr>
+<tr>
+<td><strong>UniFi U7 Pro Max</strong></td>
+<td style="text-align: center;">5 台</td>
+<td><strong>延伸實驗的主要設備</strong>，沿路布點，供跨 AP 實驗；每台須搭配 <strong>PoE+</strong></td>
+</tr>
+</tbody>
+</table>
+<p>兩套設備都保留供實驗使用。圖片為概念示意，實際模式、IP、VLAN、埠位與部署位置以現場設定為準。</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">搭配閱讀</p>
+<ul>
+<li>管理 UniFi AP：<a href="../6.unifi-on-nas/">6. UniFi on NAS</a></li>
+<li>電腦直連機器人：<a href="../4.eth-over-ssh/">4. ETH over SSH</a></li>
+<li>ROS 2 跨機通訊：<a href="../5.zenoh-middleware/">5. Zenoh Middleware</a></li>
+</ul>
+</div>
+<hr />
+<h2 id="1-wan-lan">1. WAN 與 LAN 是什麼？<a class="headerlink" href="#1-wan-lan" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>名稱</th>
+<th>用途</th>
+<th>在實驗室中的對應</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>WAN（Wide Area Network）</strong></td>
+<td>連接外部網路</td>
+<td>主路由器朝向校園上游網路的一側</td>
+</tr>
+<tr>
+<td><strong>LAN（Local Area Network）</strong></td>
+<td>連接內部設備</td>
+<td>實驗室電腦、機器人、NAS、印表機與 AP 所在的內部網路</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">LAN 也包含 Wi-Fi</p>
+<p>WAN／LAN 區分的是網路邊界。有線電腦與無線機器人都可以屬於實驗室 LAN；上游交換器則位於主路由器的 WAN 側。</p>
+</div>
+<table>
+<thead>
+<tr>
+<th>操作範例</th>
+<th>資料路徑</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>存取同一子網的 NAS</td>
+<td>經交換器或 AP，在 LAN 內傳遞</td>
+</tr>
+<tr>
+<td>瀏覽外部網站</td>
+<td>經主路由器送往 WAN</td>
+</tr>
+</tbody>
+</table>
+<p><strong>能連 LAN 不代表一定能上網，能上網也不代表能存取所有內部設備。</strong></p>
+<h3 id="1-1">1-1. 連線時會遇到的設定<a class="headerlink" href="#1-1" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>名稱</th>
+<th>功能</th>
+<th>使用須知</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>IP 位址／子網路遮罩</strong></td>
+<td>識別設備與判斷目的地是否在同一子網</td>
+<td>不要自行套用其他教學中的固定 IP</td>
+</tr>
+<tr>
+<td><strong>Gateway（預設閘道）</strong></td>
+<td>將資料送往其他網路</td>
+<td>一般指向主路由器的 LAN 位址，並非 NAS 或 Controller</td>
+</tr>
+<tr>
+<td><strong>DHCP</strong></td>
+<td>自動提供 IP、Gateway 與 DNS 等設定</td>
+<td>實驗室 LAN 統一由 <strong>Synology 1</strong> 配發；一般設備先使用自動取得</td>
+</tr>
+<tr>
+<td><strong>DNS</strong></td>
+<td>將網域名稱解析為 IP</td>
+<td>IP 可達但網域無法解析時，應檢查 DNS</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">固定 IP 怎麼選？</p>
+<ul>
+<li>固定設備可由管理者在 <strong>Synology 1</strong> 設定 <strong>DHCP 保留位址</strong>，讓相同 MAC 取得固定 IP。</li>
+<li>手動設定前，先確認子網、Gateway 與 DNS。</li>
+<li>位址不得與 DHCP 配發範圍或其他設備衝突。</li>
+</ul>
+</div>
+<h3 id="1-2-lan-ip">1-2. LAN IP：設備在內部網路的位址<a class="headerlink" href="#1-2-lan-ip" title="Permanent link">&para;</a></h3>
+<p><strong>LAN IP</strong> 是設備在區域網路介面上使用的 IP 位址。控制電腦透過 SSH 連到機器人、存取 NAS 或開啟 AP 管理介面時，都需要找到對方的 LAN IP。</p>
+<table>
+<thead>
+<tr>
+<th>位址</th>
+<th>代表什麼？</th>
+<th>常見用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>路由器的 LAN IP</strong></td>
+<td>路由器在內部網路的位址</td>
+<td>通常作為設備的預設 Gateway，也可用於開啟路由器管理介面</td>
+</tr>
+<tr>
+<td><strong>電腦／機器人的 LAN IP</strong></td>
+<td>各設備在 LAN 中的位址</td>
+<td>SSH、ROS 2 跨機通訊及影像串流</td>
+</tr>
+<tr>
+<td><strong>AP 的管理 IP</strong></td>
+<td>用於管理 AP 的位址</td>
+<td>Controller 管理、設備狀態查詢；不是機器人的 IP</td>
+</tr>
+<tr>
+<td><strong>路由器的 WAN IP</strong></td>
+<td>路由器連接上游網路的位址</td>
+<td>對外連線；由校園或其他上游網路配置，不一定是公用 IP</td>
+</tr>
+</tbody>
+</table>
+<h4 id="ipv4">常見的私有 IPv4 位址<a class="headerlink" href="#ipv4" title="Permanent link">&para;</a></h4>
+<p>LAN 常使用以下私有位址。它們可在不同的獨立網路中重複使用，不能直接作為公用網際網路上的可達位址；範圍定義見 <a href="https://www.rfc-editor.org/rfc/rfc1918">RFC 1918</a>。</p>
+<table>
+<thead>
+<tr>
+<th>私有位址範圍</th>
+<th>範例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>10.0.0.0</code> ～ <code>10.255.255.255</code></td>
+<td><code>10.0.0.20</code></td>
+</tr>
+<tr>
+<td><code>172.16.0.0</code> ～ <code>172.31.255.255</code></td>
+<td><code>172.16.1.20</code></td>
+</tr>
+<tr>
+<td><code>192.168.0.0</code> ～ <code>192.168.255.255</code></td>
+<td><code>192.168.0.20</code></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">LAN IP 不等於公用 IP</p>
+<ul>
+<li>實驗室與家中都可能使用 <code>192.168.0.20</code>，兩者不是同一台設備。</li>
+<li>在外部網路輸入機器人的私有 IP，不會自動連回實驗室。</li>
+<li>LAN 是網路範圍，私有 IP 是位址類型；LAN 也可能依校園規畫使用其他位址。</li>
+</ul>
+</div>
+<h4 id="_1">如何判斷是不是同一子網？<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h4>
+<p>以 <strong><code>192.168.0.0/24</code></strong> 為例，<code>/24</code> 表示前 24 個位元是網路部分，對應遮罩 <strong><code>255.255.255.0</code></strong>；在這個範例中，前三段 <code>192.168.0</code> 相同的位址屬於同一子網。</p>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>此範例中的值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>子網</strong></td>
+<td><code>192.168.0.0/24</code></td>
+</tr>
+<tr>
+<td><strong>可配置給設備的位址</strong></td>
+<td><code>192.168.0.1</code> ～ <code>192.168.0.254</code>，每台設備須使用不同位址</td>
+</tr>
+<tr>
+<td><strong>網路位址</strong></td>
+<td><code>192.168.0.0</code>，不配置給一般設備</td>
+</tr>
+<tr>
+<td><strong>廣播位址</strong></td>
+<td><code>192.168.0.255</code>，不配置給一般設備</td>
+</tr>
+<tr>
+<td><strong>不同子網的例子</strong></td>
+<td><code>192.168.1.20/24</code>；與上述子網互通需有適當路由</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">看 IP 時也要看遮罩</p>
+<p>「前三段相同」的判斷只適用於此處的 <code>/24</code> 範例。其他遮罩須依實際網路範圍判斷；即使位址看起來在同一子網，VLAN、用戶端隔離與防火牆仍可能影響互通。</p>
+</div>
+<h4 id="_2">實驗室設備的位址範例<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h4>
+<p>以下僅為教學範例，不是實驗室的正式 IP 配置。</p>
+<table>
+<thead>
+<tr>
+<th>設備</th>
+<th>LAN IP 範例</th>
+<th>連接方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>主路由器 Synology 1</td>
+<td><code>192.168.0.1</code></td>
+<td>LAN 接交換器，作為此例的 Gateway</td>
+</tr>
+<tr>
+<td>控制電腦</td>
+<td><code>192.168.0.10</code></td>
+<td>Ethernet</td>
+</tr>
+<tr>
+<td>NAS</td>
+<td><code>192.168.0.20</code></td>
+<td>Ethernet</td>
+</tr>
+<tr>
+<td>UniFi AP</td>
+<td><code>192.168.0.30</code></td>
+<td>Ethernet＋PoE+，此位址用於管理 AP</td>
+</tr>
+<tr>
+<td>機器人 A</td>
+<td><code>192.168.0.101</code></td>
+<td>Wi-Fi</td>
+</tr>
+<tr>
+<td>機器人 B</td>
+<td><code>192.168.0.102</code></td>
+<td>Wi-Fi</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>控制電腦連機器人 A：</strong> 目標是 <code>192.168.0.101</code>，不是 AP 的 <code>192.168.0.30</code>。</li>
+<li><strong>存取 NAS：</strong> 目標是 <code>192.168.0.20</code>；同一子網內的流量不需先送往 WAN。</li>
+<li><strong>對外連線：</strong> 此例的設備使用 <code>192.168.0.1</code> 作為 Gateway；實際 Gateway 不一定以 <code>.1</code> 結尾。</li>
+<li><strong>取得位址：</strong> 一般先使用 DHCP；需要穩定位址時，依管理者配置使用 DHCP 保留或手動固定 IP，避免重複占用。</li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">換 AP 不等於換子網</p>
+<ul>
+<li><strong>UniFi／Synology 以 AP 方式延伸同一 LAN：</strong> 沿用原 LAN 的 IP 配置，不需要為每台 AP 建立一組子網；漫遊時仍須確認連線與 DHCP 狀態。</li>
+<li><strong>第二台 Synology 改為獨立路由器模式：</strong> 下游可能使用另一個子網，不能假設它與原 LAN 可直接互通。</li>
+</ul>
+</div>
+<hr />
+<h2 id="2">2. 實驗室設備與拓樸<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
+<h3 id="_3">設計目的：把無線資源留給機器人<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
+<div class="admonition abstract">
+<p class="admonition-title">設計原則</p>
+<p><strong>老師期望將無線資源留給機器人實驗。</strong> 固定設備的日常流量移到有線網路，減少與機器人爭用無線傳輸時間。</p>
+</div>
+<table>
+<thead>
+<tr>
+<th>設備／用途</th>
+<th>連接方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>工作站、NAS、印表機</td>
+<td><strong>Ethernet 有線</strong></td>
+</tr>
+<tr>
+<td>可接線的控制電腦</td>
+<td><strong>Ethernet 有線</strong></td>
+</tr>
+<tr>
+<td>機器人實驗通訊</td>
+<td><strong>實驗用 Wi-Fi</strong></td>
+</tr>
+</tbody>
+</table>
+<p><img alt="LAN 有線與無線分工示意圖" src="../../assets/tutorial/lab-network-lan-overview.svg" /></p>
+<p><img alt="實驗室與走廊網路拓樸" src="../../assets/tutorial/lab-network-extension-topology.svg" /></p>
+<div class="admonition tip">
+<p class="admonition-title">走廊延伸仍屬於 LAN</p>
+<p>線路走出實驗室，不代表進入 WAN。圖中的走廊交換器與 AP 仍從實驗室 <strong>LAN 側</strong>取線；實際埠位、線路長度與位置以現場為準。</p>
+</div>
+<h3 id="_4">為什麼保留兩套無線設備？<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>實驗情境</th>
+<th>使用設備</th>
+<th>部署重點</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>從實驗室延伸至走廊或其他實驗區域，機器人沿途移動、需要切換 AP</td>
+<td><strong>UniFi U7 Pro Max（主要方案）</strong></td>
+<td>由 LAN 拉線，沿路布置交換器與 AP，驗證覆蓋及跨 AP 通訊</td>
+</tr>
+<tr>
+<td>只需增加一個區域的覆蓋，機器人在該區域內活動、不需切換 AP</td>
+<td><strong>第二台 Synology RT6600ax（替代方案）</strong></td>
+<td>搬至實驗區域；延伸既有 LAN 時確認 AP／橋接模式，第一台仍留在實驗室</td>
+</tr>
+<tr>
+<td>場地無法接回實驗室，需要獨立實驗網路</td>
+<td><strong>第二台 Synology RT6600ax</strong></td>
+<td>另行規畫場地 IP、DHCP 與是否需要 WAN；此時不是原 LAN 的直接延伸</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition info">
+<p class="admonition-title">兩套設備都保留</p>
+<ul>
+<li><strong>UniFi 優先用於延伸實驗：</strong> 沿路有 AP 節點不代表一定使用無線 Mesh，優先透過有線回程接入 LAN。</li>
+<li><strong>第二台 Synology 保留彈性：</strong> 可延伸單一實驗區域，也可建立獨立場地網路；第一台固定留在實驗室。</li>
+</ul>
+</div>
+<h3 id="2-1-synology-rt6600ax-2">2-1. Synology RT6600ax 路由器（共 2 台）<a class="headerlink" href="#2-1-synology-rt6600ax-2" title="Permanent link">&para;</a></h3>
+<p>RT6600ax 同時具備路由器、有線網路埠與 Wi-Fi 功能，透過 <strong>Synology Router Manager（SRM）</strong>管理。路由器模式下，它可處理 WAN／LAN 之間的路由、NAT、DHCP 與防火牆；用戶端連上它的 Wi-Fi 後，會依設定進入對應的內部網路。</p>
+<h4 id="_5">硬體與連接特性<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>無線網路</strong></td>
+<td>三頻 Wi-Fi 6：2.4 GHz、5 GHz、5 GHz；可用頻道依地區而異</td>
+</tr>
+<tr>
+<td><strong>2.5GbE 埠</strong></td>
+<td>1 個，可設定為 WAN 或 LAN，並非 WAN、LAN 各有一個 2.5GbE 埠</td>
+</tr>
+<tr>
+<td><strong>其他網路埠</strong></td>
+<td>1 個 Gigabit WAN 埠與 3 個 Gigabit LAN 埠</td>
+</tr>
+<tr>
+<td><strong>供電</strong></td>
+<td>使用電源變壓器；連接 UniFi AP 時須另提供 PoE+ 供電來源</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">2.5GbE 只有一個埠</p>
+<ul>
+<li>可作為通往 LAN 交換器的高速上行。</li>
+<li>改作 WAN 後，同一埠就不能同時作為 LAN；接線前先確認 SRM 設定。</li>
+</ul>
+</div>
+<p>規格見 <a href="https://www.synology.com/en-us/products/RT6600ax">RT6600ax 官方介紹</a>。</p>
+<h4 id="_6">實驗用途與部署方式<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>設備</th>
+<th>部署方式</th>
+<th>使用須知</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>第一台（Synology 1）</strong></td>
+<td>固定留在實驗室，供室內機器人連線</td>
+<td>統一負責 LAN 的路由、Gateway 與 DHCP／IP 分配，不列入外出設備</td>
+</tr>
+<tr>
+<td><strong>第二台（Synology 2）</strong></td>
+<td>在原 LAN 中以 AP／橋接模式延伸 Wi-Fi，可搬至走廊或其他實驗區域</td>
+<td>沿用第一台的 IP 分配，不另開 DHCP；只有建立獨立場地網路時才另行配置，外出最多攜出這一台</td>
+</tr>
+<tr>
+<td><strong>多機器人實驗</strong></td>
+<td>各自在指定區域內活動</td>
+<td>維持連接指定 AP，不安排跨 AP 切換；記錄區域與機器人的對應關係</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition example">
+<p class="admonition-title">外出前 Checkpoint</p>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox" disabled/> 第一台仍留在實驗室，室內機器人可以連線。</li>
+<li class="task-list-item"><input type="checkbox" disabled/> 第二台的電源、網路線與控制電腦已備妥。</li>
+<li class="task-list-item"><input type="checkbox" disabled/> 已確認 SSID、IP 配置與是否需要 WAN。</li>
+<li class="task-list-item"><input type="checkbox" disabled/> 原先接在第二台上的設備已安排連線方式。</li>
+</ul>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">留意第二台的運作模式</p>
+<p>若在既有 LAN 中自行啟用另一組 NAT 與 DHCP，可能讓印表機、機器人與控制電腦分處不同網路。接回實驗室前，先確認第二台的運作模式與 IP 設定。</p>
+</div>
+<h3 id="2-2-unifi-u7-pro-max-ap-5">2-2. UniFi U7 Pro Max AP（共 5 台）<a class="headerlink" href="#2-2-unifi-u7-pro-max-ap-5" title="Permanent link">&para;</a></h3>
+<p>U7 Pro Max 是無線存取點（Access Point），讓機器人等無線設備接入既有 LAN，也是<strong>將網路延伸出去做實驗的主要設備</strong>。實驗室共有 <strong>5 台</strong>；概念圖僅示意沿路節點，各台的實際部署位置與接線須另行記錄。</p>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>無線網路</strong></td>
+<td>Wi-Fi 7，支援 2.4 GHz、5 GHz、6 GHz；可用頻段與功能受地區及用戶端支援影響</td>
+</tr>
+<tr>
+<td><strong>有線上行</strong></td>
+<td>1 個 1／2.5GbE RJ45 埠，同時傳送資料與接收供電</td>
+</tr>
+<tr>
+<td><strong>供電需求</strong></td>
+<td><strong>PoE+（802.3at）</strong>，每台官方最大功耗 <strong>25 W</strong></td>
+</tr>
+<tr>
+<td><strong>集中管理</strong></td>
+<td>UniFi Network Application（Controller），用於設定 SSID、無線參數及查看設備狀態</td>
+</tr>
+</tbody>
+</table>
+<p>規格見 <a href="https://techspecs.ui.com/unifi/wifi/u7-pro-max">U7 Pro Max 官方規格</a>。Wi-Fi 7 的功能需要用戶端配合；機器人的網卡若僅支援較舊規格，仍會以雙方支援的方式連線。</p>
+<h4 id="poe">PoE+ 如何供電？<a class="headerlink" href="#poe" title="Permanent link">&para;</a></h4>
+<p>PoE 透過網路線一起傳送資料與電力。U7 Pro Max 須搭配 <strong>PoE+ 交換器埠</strong>或<strong>相容的 PoE+ Injector（供電器）</strong>；一般不供電的網路埠無法讓 AP 開機。</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>方式 A：PoE+ 交換器
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>LAN ── PoE+ 交換器 ── 網路線（資料＋電力）── U7 Pro Max
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>方式 B：一般交換器＋PoE+ Injector
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>LAN ── 一般交換器 ── Injector 的 Data／LAN In
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>                         Injector 的 PoE Out ── U7 Pro Max
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>                         └── 接電源
+</span></code></pre></div>
+<ul>
+<li><strong>供電與速度分別確認。</strong> PoE+ 不代表支援 2.5GbE；要保留 AP 的 2.5GbE 上行，交換器與 Injector 的資料規格也須支援。</li>
+<li><strong>五台一起使用須檢查總供電預算。</strong> 以每台最大 25 W 計算，五台 AP 的設備端最大功耗合計為 <strong>125 W</strong>；供電設備還須考量線路損耗、其他 PoE 設備與餘裕，不能只確認有五個 PoE+ 埠。</li>
+<li><strong>無線 Mesh 仍須 PoE+。</strong> 無線回程取代的是資料上行線路，AP 仍需要供電。</li>
+</ul>
+<h4 id="ap">五台 AP 如何部署與管理？<a class="headerlink" href="#ap" title="Permanent link">&para;</a></h4>
+<p>主要情境是<strong>機器人移動範圍較大，沿途會切換 AP</strong>。</p>
+<table>
+<thead>
+<tr>
+<th>部署項目</th>
+<th>做法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>位置與數量</strong></td>
+<td>依室內、走廊及轉角的實驗路線布點；不必每次使用全部五台</td>
+</tr>
+<tr>
+<td><strong>回程方式</strong></td>
+<td>優先用有線接回 LAN</td>
+</tr>
+<tr>
+<td><strong>設備紀錄</strong></td>
+<td>依位置命名，記錄 MAC、管理 IP、交換器埠與供電來源；搬動後更新</td>
+</tr>
+<tr>
+<td><strong>無線設定</strong></td>
+<td>依現場調整頻道、頻寬與發射功率，避免相鄰 AP 互相干擾</td>
+</tr>
+<tr>
+<td><strong>移動測試</strong></td>
+<td>以實際機器人沿路驗證覆蓋與跨 AP 通訊</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">先完成管理設定，再布點</p>
+<p>先確認 AP 可由 Controller 管理，再移至實驗位置。部署與採用流程見 <a href="../6.unifi-on-nas/">UniFi on NAS</a>。</p>
+</div>
+<h3 id="2-3-switch">2-3. 交換器（Switch）<a class="headerlink" href="#2-3-switch" title="Permanent link">&para;</a></h3>
+<p>交換器用來擴充有線網路埠，連接電腦、NAS、路由器與 AP。圖中的數量及串接方式僅為示意，實際配置以現場為準。</p>
+<ul>
+<li><strong>接哪一側：</strong> 一般內部設備接 LAN 側。</li>
+<li><strong>速度與供電：</strong> 分別確認埠速率與 PoE+ 支援，2.5GbE 不代表能供電。</li>
+<li><strong>接線方式：</strong> 避免未規畫的環狀接線。</li>
+</ul>
+<h3 id="2-4-nas">2-4. NAS、印表機與終端設備<a class="headerlink" href="#2-4-nas" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>設備</th>
+<th>功能</th>
+<th>連線與管理方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>NAS</strong></td>
+<td>儲存、服務及 UniFi Controller</td>
+<td>有線接入，使用穩定管理位址；部署見 <a href="../6.unifi-on-nas/">UniFi on NAS</a></td>
+</tr>
+<tr>
+<td><strong>印表機</strong></td>
+<td>提供列印服務</td>
+<td>有線接入，記錄固定 IP 或 DHCP 保留位址</td>
+</tr>
+<tr>
+<td><strong>工作站／控制電腦</strong></td>
+<td>開發與控制機器人</td>
+<td>以有線接入，一般先用 DHCP</td>
+</tr>
+<tr>
+<td><strong>機器人</strong></td>
+<td>執行實驗</td>
+<td>使用實驗用 Wi-Fi，確認與控制電腦實際互通</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition info">
+<p class="admonition-title">NAS 上的 Controller 是管理服務</p>
+<p>Controller 負責管理 AP 設定，無線用戶端的資料不需要全部繞經 NAS。</p>
+</div>
+<h3 id="2-5">2-5. 如何閱讀概念圖的資料路徑？<a class="headerlink" href="#2-5" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>校園上游網路（WAN）
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>└── WAN 側交換器
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    └── Synology 1（主路由器／Gateway／DHCP）
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>        └── 右上 LAN 交換器 ── NAS、右側電腦
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>            └── 中上 LAN 交換器 ── 中間電腦
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>                └── 左下 LAN 交換器
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>                    ├── Synology 2（AP／橋接模式）── 印表機
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>                    ├── UniFi AP ── 無線機器人
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>                    └── 通往走廊的 LAN 網路線
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>                        └── 走廊交換器 ── UniFi AP（須 PoE+）
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>                            └── 下一個走廊交換器 ── UniFi AP（須 PoE+）
+</span></code></pre></div>
+<p>這是依新版概念圖整理的連接摘要，未列出全部五台 U7 Pro Max 的位置與接線。第二台 Synology 可依實驗需求由室內移到延伸區域，接在該區的 LAN 交換器上；圖中交換器的數量與串接方式以實際線路為準。</p>
+<p>圖中標示的 <strong>2.5GbE 是部分有線鏈路的規畫速率</strong>，不代表每台設備或對外網路都能達到 2.5 Gbps。實際速度受兩端埠、線材、協商速率及共用上行流量影響；Wi-Fi 速度也不能直接以 2.5GbE 推算。</p>
+<h3 id="2-6-lan-ip">2-6. LAN 的路由與 IP，由誰管理？<a class="headerlink" href="#2-6-lan-ip" title="Permanent link">&para;</a></h3>
+<p><strong>實驗室 LAN 的路由與 IP 分配，統一由第一台 Synology 管理。</strong> 第二台 Synology 與 UniFi AP 負責提供 Wi-Fi，將無線機器人橋接到既有 LAN，不另建立一套 IP 分配機制。</p>
+<table>
+<thead>
+<tr>
+<th>設備／服務</th>
+<th>負責工作</th>
+<th>在原 LAN 中的角色</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Synology 1</strong></td>
+<td>路由、預設 Gateway、DHCP 位址配發與保留，以及對外連線的 NAT／防火牆</td>
+<td><strong>主路由器與 IP 分配來源</strong></td>
+</tr>
+<tr>
+<td><strong>Synology 2</strong></td>
+<td>以 AP／橋接模式提供 Wi-Fi，轉送無線與有線之間的資料</td>
+<td>延伸無線覆蓋，不另啟用 DHCP／NAT</td>
+</tr>
+<tr>
+<td><strong>UniFi AP</strong></td>
+<td>依已套用的 SSID、安全與無線設定，提供 Wi-Fi 及橋接資料</td>
+<td>延伸無線覆蓋，不替機器人分配 IP</td>
+</tr>
+<tr>
+<td><strong>UniFi Controller</strong></td>
+<td>採用 AP、下發設定、更新韌體及集中監控</td>
+<td>管理 UniFi 設備，不擔任 LAN 的 Gateway 或 DHCP Server</td>
+</tr>
+</tbody>
+</table>
+<h4 id="wi-fi">機器人連上 Wi-Fi 後的流程<a class="headerlink" href="#wi-fi" title="Permanent link">&para;</a></h4>
+<ol>
+<li><strong>無線接入：</strong> 機器人連到 Synology 1、Synology 2 或 UniFi AP 提供的 Wi-Fi。</li>
+<li><strong>取得 IP：</strong> 使用 DHCP 時，由 Synology 1 統一配發 IP、Gateway 與 DNS；下游 AP 負責橋接 DHCP 訊息。</li>
+<li><strong>傳送資料：</strong> 同一子網內通常經交換器／AP 直接互通；需要跨網路或上網時，再由 Synology 1 路由轉送。</li>
+</ol>
+<div class="admonition tip">
+<p class="admonition-title">網路管理與 AP 設定是兩種分工</p>
+<ul>
+<li><strong>Synology 1 管理路由與位址：</strong> 機器人的 Gateway 指向第一台 Synology。</li>
+<li><strong>Controller 管理 UniFi AP 設定：</strong> SSID、密碼等設定由 Controller 套用到 AP，並非由 Synology 代管。</li>
+<li>第二台 Synology 的設定仍透過 <strong>SRM</strong> 管理；在原 LAN 中不另開 DHCP。AP 模式與上行埠位見 <a href="https://kb.synology.com/knowledgebase/SRM/help/SRM/NetworkCenter/operation_modes">Synology 運作模式說明</a>。</li>
+</ul>
+</div>
+<h3 id="2-7-controller-unifi-ap">2-7. Controller 離線，UniFi AP 還能運作嗎？<a class="headerlink" href="#2-7-controller-unifi-ap" title="Permanent link">&para;</a></h3>
+<p><strong>可以。AP 完成設定套用後，會保留並執行既有設定。</strong> Controller 暫停或離線時，AP 仍可提供一般 Wi-Fi 接入與資料轉送；LAN 的路由及 DHCP 仍由 Synology 1 處理。此行為亦見 <a href="https://help.ui.com/hc/en-us/articles/34210126298775-Self-Hosting-UniFi">Ubiquiti 自行託管說明</a>。</p>
+<table>
+<thead>
+<tr>
+<th>功能</th>
+<th>Controller 離線時</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>已套用的 SSID、密碼與無線設定</strong></td>
+<td>AP 繼續依原設定運作</td>
+</tr>
+<tr>
+<td><strong>一般密碼型 Wi-Fi 接入與 LAN 通訊</strong></td>
+<td>AP 供電及上行正常時可繼續使用，不需讓資料繞經 Controller</td>
+</tr>
+<tr>
+<td><strong>機器人的 DHCP／Gateway</strong></td>
+<td>仍由 Synology 1 提供，不因 Controller 暫停而改由 AP 接管</td>
+</tr>
+<tr>
+<td><strong>透過該 Controller 改設定、採用新 AP、管理韌體或查看即時狀態</strong></td>
+<td>須等 Controller 恢復後才能進行</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition info">
+<p class="admonition-title">AP 能持續運作的原因</p>
+<p><strong>AP 自行執行已儲存的設定，Synology 1 則持續提供路由與 DHCP。</strong> Synology 不會在 Controller 離線時接管 UniFi 的設定管理。以上指一般 Wi-Fi 接入；若另外使用依賴 Controller 的訪客入口等功能，須確認該服務的在線需求。</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Controller 離線與主路由器離線不同</p>
+<p>第一台 Synology 若離線，AP 即使仍發送 SSID，新 DHCP 租約、跨網路及對外連線仍會受影響；同一子網內已有 IP 的設備則可能仍可互通。排查時應分別確認 <strong>AP、Synology 1 與 Controller</strong> 的狀態。</p>
+</div>
+<hr />
+<h2 id="3">3. 接入與使用須知<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>固定設備走有線，實驗無線留給機器人。</strong> 工作站、NAS、印表機及可接線的控制電腦使用 Ethernet；一般筆電的日常上網流量也應避免占用機器人實驗用 Wi-Fi。</li>
+<li><strong>一般電腦先用 DHCP。</strong> IP 統一由 Synology 1 配發；SSID、密碼及可用埠位向管理者確認，勿將密碼寫入公開文件。</li>
+<li><strong>新增路由器前先確認模式。</strong> 延伸既有 LAN 時，避免自行開啟另一組 NAT 或 DHCP。</li>
+<li><strong>每台交換器／AP 先保留一條上行路徑。</strong> 未規畫 STP 或鏈路聚合前，不要將交換器互接成環，也不要將同一設備以多條線接回 LAN。</li>
+<li><strong>改線前記錄，完成後貼標籤。</strong> 記錄設備、埠號、線路去向與用途，並保留可復原的原設定。</li>
+<li><strong>NAS、AP 等基礎設備使用穩定的管理位址。</strong> 變更 NAS IP 時，也要檢查 UniFi Inform Host 等相依設定。</li>
+<li><strong>機器人實驗確認網路可互通。</strong> 相同 SSID 不保證同一 VLAN／子網；訪客隔離、用戶端隔離與主機防火牆也可能阻擋設備互連。ROS 2 設定另見 <a href="../5.zenoh-middleware/">Zenoh Middleware</a>。</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">接線邊界</p>
+<p>延伸網路應從實驗室 <strong>LAN 側</strong>取線。不要把走廊 AP 或實驗電腦直接接到 WAN 側交換器，也不要將來源不明的牆面網路孔與實驗室 LAN 互接。</p>
+</div>
+<hr />
+<h2 id="4">4. 如何把網路延伸出去做實驗？<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">延伸實驗的選擇順序</p>
+<ol>
+<li><strong>以 UniFi AP 為主：</strong> 從實驗室 LAN 拉線，沿走廊或實驗路線布置節點。</li>
+<li><strong>也可使用第二台 Synology：</strong> 搬至目標區域，提供單一區域的無線覆蓋。</li>
+<li><strong>第一台 Synology 留在實驗室：</strong> 維持室內機器人連線；控制電腦以有線接入。</li>
+</ol>
+</div>
+<p>以下為規畫與操作方式，實際部署須依現場線路確認。大範圍移動、需要跨 AP 的實驗優先使用 UniFi；第二台 Synology 適合在指定區域內活動、不需切換 AP 的情境。</p>
+<h3 id="4-1-lan-unifi-ap">4-1. 主要方案：LAN 拉線加 UniFi AP<a class="headerlink" href="#4-1-lan-unifi-ap" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>實驗室 LAN 交換器
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>└── 通往走廊／實驗區域的網路線
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    └── 延伸區域交換器
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>        ├── UniFi AP A（PoE+）
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>        ├── 有線控制電腦（依需求）
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>        └── 往下一個區域的網路線
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>            └── 延伸區域交換器 ── UniFi AP B（PoE+）
+</span></code></pre></div>
+<p>走廊若使用 U7 Pro Max，必須提供 <strong>PoE+</strong>。交換器不提供相容供電時，可使用相容的 PoE+ Injector：交換器接 Injector 的 Data／LAN In，AP 接 PoE Out。<strong>2.5GbE 資料埠不代表具有 PoE 供電能力。</strong></p>
+<ol>
+<li><strong>確認線路。</strong> 從 LAN 交換器選擇可用埠，確認走廊線路終點與線材狀態；先用有線電腦驗證能取得原 LAN 的位址並存取所需服務。</li>
+<li><strong>確認設備與供電。</strong> 檢查 AP 型號、上行速率、PoE 標準與功率需求，以及交換器或 Injector 是否相容。</li>
+<li><strong>先在實驗室完成設定。</strong> UniFi AP 先接線採用（Adopt），確認 Controller 可管理，再移到走廊；操作見 <a href="../6.unifi-on-nas/">UniFi on NAS</a>。</li>
+<li><strong>設定實驗用網路。</strong> 需要與室內互通時，確認對應相同的 LAN／VLAN，且隔離設定允許所需通訊。若沿用 SSID，安全設定也須一致。</li>
+<li><strong>固定線材與設備。</strong> 依場地規範布線，避免跨越通道、夾在門縫或影響通行。</li>
+<li><strong>沿實際路線測試。</strong> 在走廊近端、遠端及轉角測試，再讓機器人移動通過室內與走廊交界；透過 Controller 或用戶端連線紀錄確認是否切換到預期 AP，並檢查切換期間的延遲與丟包。</li>
+</ol>
+<p>Ubiquiti 官方建議優先使用有線回程以取得較佳效能與穩定性，見 <a href="https://help.ui.com/hc/en-us/articles/115002262328-Considerations-for-Optimal-Wireless-Mesh-Networks">無線 Mesh 建置注意事項</a>。</p>
+<h3 id="4-2-synology">4-2. 替代方案：搬出第二台 Synology 做延伸<a class="headerlink" href="#4-2-synology" title="Permanent link">&para;</a></h3>
+<p>若只需覆蓋一個實驗區域，可將 <strong>Synology 2</strong> 搬到該處，以網路線接回實驗室 LAN；機器人在區域內維持連接這台設備，不以跨 AP 漫遊為目標。</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>實驗室 Synology 1（留守）── LAN 交換器
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>                              └── 通往實驗區域的網路線
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>                                  └── Synology 2（AP／橋接模式）
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>                                      └── 區域內無線機器人
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>步驟</th>
+<th>操作重點</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>搬動前</strong></td>
+<td>記錄原設定及接線，確認第二台原先連接的設備已安排連線方式</td>
+</tr>
+<tr>
+<td><strong>確認模式</strong></td>
+<td>延伸同一 LAN 時，依 SRM 設定使用 AP／橋接模式，避免新增未協調的 DHCP 與 NAT</td>
+</tr>
+<tr>
+<td><strong>接線與供電</strong></td>
+<td>從 LAN 側拉線，依 SRM 模式確認上行埠；使用 RT6600ax 的電源變壓器</td>
+</tr>
+<tr>
+<td><strong>確認互通</strong></td>
+<td>檢查機器人的 IP、Gateway，以及與有線控制電腦、必要服務的雙向通訊</td>
+</tr>
+<tr>
+<td><strong>實驗結束</strong></td>
+<td>接回原位置前確認模式與 IP 設定，復原接線及更新設備紀錄</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">接回 LAN 與獨立外出網路，設定不同</p>
+<ul>
+<li><strong>延伸實驗室 LAN：</strong> 以 AP／橋接方式接回，沿用原 LAN 的網路配置。</li>
+<li><strong>無法接回 LAN 的獨立場地：</strong> 可另行規畫路由器模式、DHCP 與 IP，不能假設仍能存取室內 NAS 或控制電腦。</li>
+<li>第二台搬出去後仍需供電與上行線路，搬到走廊不會自動與 UniFi 組成 Mesh。模式與埠位見 <a href="https://kb.synology.com/knowledgebase/SRM/help/SRM/NetworkCenter/operation_modes">Synology 運作模式</a>。</li>
+</ul>
+</div>
+<h3 id="4-3-unifi-mesh">4-3. UniFi 無法拉線時：評估無線 Mesh<a class="headerlink" href="#4-3-unifi-mesh" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>LAN 交換器 ── 室內 UniFi AP
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>                  ))) 無線回程 ((( 走廊 UniFi AP ── 無線機器人
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>                                   └── 仍需供電
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>確認項目</th>
+<th>注意事項</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>設備支援</strong></td>
+<td>確認兩端支援所需 Mesh 功能並完成設定；不要假設 Synology 與 UniFi 能直接組成同一套 Mesh</td>
+</tr>
+<tr>
+<td><strong>擺放位置</strong></td>
+<td>走廊 AP 仍須穩定收到室內 AP 訊號，不能放在完全收不到訊號的死角</td>
+</tr>
+<tr>
+<td><strong>回程品質</strong></td>
+<td>無線回程也會競爭無線資源，須實測延遲、丟包與所需頻寬</td>
+</tr>
+<tr>
+<td><strong>避免迴路</strong></td>
+<td>有線上行 AP 的 Mesh Connect 設定依 <a href="https://help.ui.com/hc/en-us/articles/115002262328-Considerations-for-Optimal-Wireless-Mesh-Networks">官方指引</a>處理</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">相同 SSID 不保證移動時不中斷</p>
+<p>漫遊時機由用戶端與網路設定共同影響。機器人可能黏在訊號較弱的 AP；正式實驗前，應以實際機器人沿路測試 SSH、ROS 2 與資料串流，確認切換期間的行為。</p>
+</div>
+<h3 id="4-4">4-4. 延伸完成的驗收項目<a class="headerlink" href="#4-4" title="Permanent link">&para;</a></h3>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox" disabled/> 走廊設備取得預期子網的 IP、Gateway 與 DNS。</li>
+<li class="task-list-item"><input type="checkbox" disabled/> 室內與走廊設備可依實驗需求雙向連線，NAS 等必要服務可達。</li>
+<li class="task-list-item"><input type="checkbox" disabled/> 使用 UniFi 時，AP 可由 Controller 管理，重啟後能恢復連線。</li>
+<li class="task-list-item"><input type="checkbox" disabled/> 使用第二台 Synology 時，已確認 AP／橋接模式及管理位址，第一台仍在實驗室服務。</li>
+<li class="task-list-item"><input type="checkbox" disabled/> 已檢查上行協商速率、供電與線路固定方式。</li>
+<li class="task-list-item"><input type="checkbox" disabled/> 機器人在實驗區域內通訊正常；UniFi 移動實驗另測完整路徑與跨 AP 表現。</li>
+<li class="task-list-item"><input type="checkbox" disabled/> 已記錄走廊 AP 位置、MAC、管理 IP、交換器埠位與回復方式。</li>
+</ul>
+<hr />
+<h2 id="5">5. 連不上時，從哪裡查？<a class="headerlink" href="#5" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>現象</th>
+<th>優先檢查</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>完全沒有連線</td>
+<td>網路線、交換器埠燈、AP 電源與 PoE 相容性</td>
+</tr>
+<tr>
+<td>連上 Wi-Fi 卻拿不到 IP</td>
+<td>AP 上行、DHCP、SSID 對應 VLAN；IPv4 出現 <code>169.254.x.x</code> 通常表示未取得 DHCP 租約</td>
+</tr>
+<tr>
+<td>可存取 NAS，無法上網</td>
+<td>預設 Gateway、主路由器 WAN 與上游連線</td>
+</tr>
+<tr>
+<td>可連外部 IP，無法解析網站名稱</td>
+<td>DNS 設定與解析結果</td>
+</tr>
+<tr>
+<td>可上網，但找不到機器人或印表機</td>
+<td>雙方 IP／遮罩、VLAN、隔離設定、主機防火牆與應用程式設定</td>
+</tr>
+<tr>
+<td>Controller 離線，但 Wi-Fi 仍正常</td>
+<td>AP 正依既有設定運作；恢復 Controller 以進行設定與監控，無須因管理端離線就重設 AP</td>
+</tr>
+<tr>
+<td>走廊連線不穩</td>
+<td>訊號、干擾、AP 位置、回程品質及用戶端漫遊行為</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition abstract">
+<p class="admonition-title">排查順序</p>
+<p><strong>線路／供電 → IP → Gateway → DNS → 目標服務</strong>。先查看本機設定，再測試管理者提供的實際位址。</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">ping 無回應，不一定代表斷線</p>
+<p>ICMP 可能被阻擋，仍應搭配 SSH 或實際需要的服務測試。下方 <code>192.168.0.1</code> 僅為範例，請換成現場 Gateway。</p>
+</div>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Windows PowerShell</label><label for="__tabbed_1_2">Linux</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-powershell highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">ipconfig</span> <span class="p">/</span><span class="n">all</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="c"># 將下列範例 IP 換成實際 Gateway</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="n">ping</span> <span class="n">192</span><span class="p">.</span><span class="n">168</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">1</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="n">nslookup</span> <span class="n">example</span><span class="p">.</span><span class="n">com</span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>ip<span class="w"> </span>address
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>ip<span class="w"> </span>route
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="c1"># 將下列範例 IP 換成實際 Gateway</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>ping<span class="w"> </span>-c<span class="w"> </span><span class="m">4</span><span class="w"> </span><span class="m">192</span>.168.0.1
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>getent<span class="w"> </span>hosts<span class="w"> </span>example.com
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<hr />
+<h2 id="6">6. 管理者待補資訊<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<p>部署或調整前，應補齊下列資料；本文不將其他教學的示範 IP 視為正式設定。</p>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>待確認內容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>主路由器</td>
+<td>RT6600ax（Synology 1）的 WAN 接入方式、LAN 子網、Gateway 與 DHCP 範圍</td>
+</tr>
+<tr>
+<td>第二台 Synology</td>
+<td>RT6600ax（Synology 2）的 AP／橋接上行埠、管理位址與印表機接法</td>
+</tr>
+<tr>
+<td>交換器</td>
+<td>埠位、2.5GbE 支援、PoE+ 單埠與總供電預算、VLAN 設定</td>
+</tr>
+<tr>
+<td>五台 U7 Pro Max</td>
+<td>各台位置、名稱、MAC、管理 IP、上行埠、PoE+ 供電來源與無線設定</td>
+</tr>
+<tr>
+<td>管理位址</td>
+<td>NAS／Controller、AP 與其他固定設備的 IP 或 DHCP 保留紀錄</td>
+</tr>
+<tr>
+<td>延伸實驗區域</td>
+<td>可用 LAN 線路、交換器與 UniFi AP 位置、PoE+ 供電、第二台 Synology 搬動紀錄及實驗路線</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="7">7. 參考資料<a class="headerlink" href="#7" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://www.rfc-editor.org/rfc/rfc1918">RFC 1918：私有 IPv4 位址範圍</a>。</li>
+<li>第 2 節拓樸依實驗室提供的新版走廊延伸圖重繪；設備分工與延伸方式依實驗室需求說明整理。</li>
+<li><a href="https://www.synology.com/en-us/products/RT6600ax">Synology RT6600ax：產品與硬體規格</a>。</li>
+<li><a href="https://techspecs.ui.com/unifi/wifi/u7-pro-max">Ubiquiti U7 Pro Max：硬體與供電規格</a>。</li>
+<li><a href="https://kb.synology.com/knowledgebase/SRM/help/SRM/NetworkCenter/operation_modes">Synology SRM：運作模式</a>。</li>
+<li><a href="https://help.ui.com/hc/en-us/articles/115002262328-Considerations-for-Optimal-Wireless-Mesh-Networks">Ubiquiti：無線 Mesh 建置注意事項</a>。</li>
+<li><a href="https://help.ui.com/hc/en-us/articles/34210126298775-Self-Hosting-UniFi">Ubiquiti：自行託管與管理服務離線時的設備運作</a>。</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到頂端
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="頁腳" >
+        
+          
+          <a href="../6.unifi-on-nas/" class="md-footer__link md-footer__link--prev" aria-label="上一頁: 6.UniFi on NAS">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一頁
+              </span>
+              <div class="md-ellipsis">
+                6.UniFi on NAS
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../robot/" class="md-footer__link md-footer__link--next" aria-label="下一頁: Robot">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一頁
+              </span>
+              <div class="md-ellipsis">
+                Robot
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.action.edit", "content.action.view", "content.code.annotate", "content.code.copy", "content.footnote.tooltips", "content.tabs.link", "content.tooltips", "header.tabs.sticky", "header.tabs.sticky.scrollable", "navigation.expand", "navigation.footer", "navigation.indexes", "navigation.instant", "navigation.instant.prefetch", "navigation.instant.progress", "navigation.prune", "navigation.sections", "navigation.tabs", "navigation.tabs.sticky", "navigation.top", "navigation.tracking", "navigation.tracking.scrollable", "search.highlight", "search.share", "toc.follow"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u8907\u88fd", "clipboard.copy": "\u8907\u88fd", "search.result.more.one": "\u6b64\u9801\u5c1a\u6709 1 \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.more.other": "\u6b64\u9801\u5c1a\u6709 # \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.none": "\u6c92\u6709\u7b26\u5408\u7684\u9805\u76ee", "search.result.one": "\u627e\u5230 1 \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.other": "\u627e\u5230 # \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.placeholder": "\u6253\u5b57\u9032\u884c\u641c\u5c0b", "search.result.term.missing": "\u7f3a\u5c11\u5b57\u8a5e", "select.version": "\u9078\u64c7\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>
